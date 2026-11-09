@@ -38,7 +38,7 @@ export function Statement() {
         <p
           ref={textRef}
           aria-hidden
-          className="mt-8 max-w-[24ch] font-serif text-4xl leading-[1.08] tracking-[-0.02em] text-cream md:text-6xl lg:text-7xl"
+          className="mt-8 max-w-[24ch] font-serif text-4xl leading-[1.08] tracking-[-0.02em] text-accent md:text-6xl lg:text-7xl"
         >
           {words.map((word, wi) => {
             const wordStart = charCursor;

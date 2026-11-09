@@ -1,44 +1,48 @@
 "use client";
 
-import { motion, useReducedMotion, type Variants } from "motion/react";
-import type { ReactNode } from "react";
-import { EASE_OUT } from "@/lib/utils";
+import { motion, useInView, useReducedMotion } from "motion/react";
+import { useRef, type ReactNode } from "react";
+import { cn } from "@/lib/utils";
+import { EASE_OUT, DUR } from "@/lib/utils";
 
 type Props = {
   children: ReactNode;
   delay?: number;
   className?: string;
-  /** Distance in px to translate up from. */
-  y?: number;
-  as?: keyof typeof motion;
   amount?: number;
 };
 
-export function Reveal({
-  children,
-  delay = 0,
-  className,
-  y = 24,
-  amount = 0.25,
-}: Props) {
+// Headlines rise out of a mask, never fade. The outer div clips, the inner
+// one travels from below the clip to rest. The wrapper is what gets observed:
+// the clipped child has no visible area until it has already moved.
+export function Rise({ children, delay = 0, className, amount = 0.4 }: Props) {
   const reduced = useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: true, amount });
+  return (
+    <div ref={ref} className={cn("overflow-hidden", className)}>
+      <motion.div
+        initial={false}
+        animate={{ y: reduced || inView ? 0 : "110%" }}
+        transition={{ duration: DUR.slow, ease: EASE_OUT, delay }}
+      >
+        {children}
+      </motion.div>
+    </div>
+  );
+}
 
-  const variants: Variants = {
-    hidden: { opacity: 0, y: reduced ? 0 : y },
-    show: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.85, ease: EASE_OUT, delay },
-    },
-  };
-
+// Body copy and rows: a short settle. Opacity is allowed here because it is
+// never the headline.
+export function Reveal({ children, delay = 0, className, amount = 0.25 }: Props) {
+  const reduced = useReducedMotion();
   return (
     <motion.div
       className={className}
-      initial="hidden"
-      whileInView="show"
+      initial={{ opacity: 0, y: reduced ? 0 : 28 }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount }}
-      variants={variants}
+      transition={{ duration: DUR.base, ease: EASE_OUT, delay }}
     >
       {children}
     </motion.div>

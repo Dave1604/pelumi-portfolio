@@ -256,3 +256,20 @@ it needs the original. Corrections required:
 ## 9. Related docs
 
 - `docs/STRATEGY.md` — full positioning, prioritized roadmap, and the 30-day content system.
+
+## Polish pass (2026-11-09) — branch `polish-pass`, NOT merged, NOT deployed
+
+Strip-down of the "dossier" conceit plus a motion rebuild, reviewed via a comparison
+page of three accent directions (mono / ember / cobalt) at 1440 and 390.
+
+- Section counters, "Index", "Vol. V", "PA / 26", version string: gone. `SectionHeader` no
+  longer takes `index`. Section eyebrow/title/lede copy now lives in `sections` in `content.ts`.
+- Contact is a plain message box ("Send", subject "Project enquiry"). Cursor, grain, Three.js
+  hero scene and its deps removed. `project-lab.tsx` and the `lab` data deleted.
+- Motion: `Rise` (masked headline rise), `Reveal` (short settle for body), `ImageReveal`
+  (clip-path wipe). One easing (`EASE_OUT`), one duration set (`DUR`) in `lib/utils.ts`.
+- The one accent is `--accent` in `globals.css`, set to ember `#ff5c2c` (chosen 2026-11-09 over
+  mono and cobalt). It appears on hero italics, case numerals, the primary button, the statement
+  line and link hovers, nowhere else.
+- Fixed a live bug: hero headline rendered with no word spaces (trailing space inside
+  inline-block spans collapsed).

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
-import { about, identity, portrait } from "@/lib/content";
+import { about, identity, portrait, sections } from "@/lib/content";
 import { SectionHeader } from "./section-header";
 import { Reveal } from "./reveal";
 import { EASE_OUT } from "@/lib/utils";
@@ -16,11 +16,7 @@ export function About() {
       className="relative border-t border-rule px-6 py-24 md:px-10 md:py-36"
     >
       <div className="mx-auto w-full max-w-[1400px]">
-        <SectionHeader
-          index="07"
-          eyebrow="About"
-          title="The person behind the work."
-        />
+        <SectionHeader {...sections.about} />
 
         <div className="mt-20 grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-14">
           <div className="md:col-span-5">
@@ -48,21 +44,16 @@ export function About() {
               />
 
               <div className="absolute inset-0 flex flex-col justify-between p-6 md:p-8">
-                <div className="flex items-center justify-between">
-                  <span className="eyebrow text-cream">{identity.name}</span>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-mute">
-                    PA / 26
-                  </span>
-                </div>
+                <span className="eyebrow text-ink">{identity.name}</span>
 
                 <div className="flex items-end justify-between">
                   <div className="flex flex-col gap-1">
-                    <span className="eyebrow">Origin</span>
-                    <span className="text-sm text-ink">Lagos · Worldwide</span>
+                    <span className="eyebrow">Based in</span>
+                    <span className="text-sm text-ink">Lagos, works worldwide</span>
                   </div>
                   <div className="flex flex-col items-end gap-1">
-                    <span className="eyebrow">Practice</span>
-                    <span className="text-sm text-ink">5+ years</span>
+                    <span className="eyebrow">Shipping since</span>
+                    <span className="text-sm text-ink">2021</span>
                   </div>
                 </div>
               </div>
@@ -72,7 +63,7 @@ export function About() {
           <div className="md:col-span-7">
             <div className="flex flex-col gap-7">
               {about.map((para, i) => (
-                <Reveal key={i} delay={i * 0.06} y={16}>
+                <Reveal key={i} delay={i * 0.06}>
                   <p
                     className={
                       i === 0

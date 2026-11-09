@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { nav as navItems } from "@/lib/content";
-import { cn } from "@/lib/utils";
+import { cn, EASE_OUT } from "@/lib/utils";
 
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
@@ -28,7 +28,7 @@ export function Nav() {
       <motion.header
         initial={{ y: -16, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
+        transition={{ duration: 0.6, ease: EASE_OUT, delay: 0.1 }}
         className={cn(
           "fixed inset-x-0 top-0 z-50 transition-[background,border-color,backdrop-filter] duration-500",
           scrolled
@@ -62,7 +62,7 @@ export function Nav() {
             href="#contact"
             className="hidden font-mono text-xs uppercase tracking-[0.18em] text-ink md:inline-flex"
           >
-            <span className="live-dot mr-2 inline-block size-1.5 rounded-full bg-signal" />
+            <span className="live-dot mr-2 inline-block size-1.5 rounded-full bg-accent" />
             Available
           </a>
 
@@ -98,11 +98,7 @@ export function Nav() {
             transition={{ duration: 0.3 }}
             className="fixed inset-0 z-40 flex flex-col bg-bg/95 backdrop-blur-xl md:hidden"
           >
-            <div className="flex h-14 items-center justify-end px-6">
-              <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-mute">
-                Index
-              </span>
-            </div>
+            <div className="h-14" />
             <nav className="flex flex-1 flex-col justify-center gap-2 px-6">
               {navItems.map((item, i) => (
                 <motion.a
@@ -114,13 +110,10 @@ export function Nav() {
                   transition={{
                     delay: 0.06 * i + 0.1,
                     duration: 0.6,
-                    ease: [0.22, 1, 0.36, 1],
+                    ease: EASE_OUT,
                   }}
                   className="font-serif text-5xl tracking-[-0.02em] text-ink"
                 >
-                  <span className="mr-3 font-mono text-xs align-middle text-mute">
-                    0{i + 1}
-                  </span>
                   {item.label}
                 </motion.a>
               ))}

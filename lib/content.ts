@@ -1,8 +1,5 @@
 /**
  * SOURCE OF TRUTH FOR ALL COPY.
- *
- * Replace items marked `// REPLACE` with real specifics once you send them
- * (project names, links, exact outcomes, contact URLs). Structure stays.
  */
 
 export const identity = {
@@ -153,6 +150,52 @@ export const education = {
   school: "Arden University",
   period: "Awarded June 2026",
   note: "Final-year dissertation: the Study Buddy e-learning platform. Coursework in data mining, blockchain, cybersecurity, and managing innovation.",
+} as const;
+
+// ---------------------------------------------------------------------------
+// SECTION HEADERS — eyebrow, headline, lede. Plain statements of what each
+// section is; the cleverness budget goes on the work itself.
+// ---------------------------------------------------------------------------
+
+export const sections = {
+  work: {
+    eyebrow: "Selected work",
+    title: "Five products. What the problem was, what I did, and what's live.",
+  },
+  experience: {
+    eyebrow: "Experience",
+    title: "Where the work has been paid for.",
+    lede: "Two current engineering roles and about ten client projects delivered end to end. The case studies show how I think. This is the record.",
+  },
+  services: {
+    eyebrow: "Services",
+    title: "What you can hire me for.",
+    lede: "Fixed-scope projects or ongoing work. Arrive with a Figma file, a rough idea, or a broken site and I take it to shipped. Design and code, both sides.",
+  },
+  testimonials: {
+    eyebrow: "From a client",
+    title: "One note, unedited.",
+    lede: "From a client whose site is live. I'd rather show one real message than pad this out.",
+  },
+  build: {
+    eyebrow: "How I work",
+    title: "Design and engineering, treated as one job.",
+    lede: "The split between designers and developers is mostly a hiring convenience. These are the rules I actually follow.",
+  },
+  stack: {
+    eyebrow: "Tools",
+    title: "What I reach for first.",
+    lede: "Each one earned its place on a real project, and each one is held lightly enough to be replaced.",
+  },
+  about: {
+    eyebrow: "About",
+    title: "Who you'd be working with.",
+  },
+  contact: {
+    eyebrow: "Contact",
+    title: "Tell me what you're building.",
+    lede: "Type a note and press ⌘ + ⏎. It opens in your own email client, so it lands somewhere I'll actually read it.",
+  },
 } as const;
 
 // ---------------------------------------------------------------------------
@@ -387,7 +430,7 @@ export const resume = {
 // ---------------------------------------------------------------------------
 
 export const statement = {
-  eyebrow: "The point",
+  eyebrow: "In short",
   text: "Not tutorials. Not toy repos. Real products in production, used by strangers.",
 } as const;
 
@@ -456,46 +499,6 @@ export const stack = [
 ];
 
 // ---------------------------------------------------------------------------
-// PROJECT LAB — dormant. Six titled cards with no artifact behind them
-// read as padding. The section is unhooked from the page until there is
-// one real note (a URL, a write-up, a demo). Then put it back as a single
-// study, not a wall of captions.
-// ---------------------------------------------------------------------------
-
-export const lab = [
-  {
-    tag: "Typography",
-    title: "Fluid display type: a study in how letters breathe at scale",
-    note: "Notes on optical sizing, axis behaviour, and where serif italics earn their place in product UI.",
-  },
-  {
-    tag: "Motion",
-    title: "Interaction sketches: easings, transforms, restraint",
-    note: "A small library of timings I trust. Most modern UI motion is too long, too eager, too literal.",
-  },
-  {
-    tag: "Components",
-    title: "Design-system R&D: primitives I keep rebuilding",
-    note: "Buttons, tooltips, combobox patterns, focus rings. The boring 5% that decides whether the system feels good.",
-  },
-  {
-    tag: "AI workflow",
-    title: "Notes from AI-assisted development",
-    note: "What the model is genuinely good at, where it lies, and how I structure prompts and reviews so taste survives the speed-up.",
-  },
-  {
-    tag: "Mobile",
-    title: "React Native ergonomics: gesture-first patterns",
-    note: "On the difference between a mobile app and a website wearing native chrome.",
-  },
-  {
-    tag: "Editorial",
-    title: "Layout systems for long-form product content",
-    note: "Marketing pages that read like a magazine instead of a deck.",
-  },
-];
-
-// ---------------------------------------------------------------------------
 // ABOUT — short, written for a human
 // ---------------------------------------------------------------------------
 
@@ -512,7 +515,7 @@ export const portrait = {
 } as const;
 
 // ---------------------------------------------------------------------------
-// CONTACT — placeholders. URLs go in once you send them.
+// CONTACT
 // ---------------------------------------------------------------------------
 
 export const contact = {
