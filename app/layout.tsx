@@ -56,7 +56,9 @@ export default function RootLayout({
       className={`${serif.variable} ${sans.variable} ${mono.variable}`}
       suppressHydrationWarning
     >
-      <body className="bg-bg text-ink antialiased">{children}</body>
+      <body className="bg-bg text-ink antialiased" suppressHydrationWarning>
+        {children}
+      </body>
     </html>
   );
 }

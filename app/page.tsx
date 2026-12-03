@@ -11,12 +11,14 @@ import { About } from "@/components/about";
 import { Contact } from "@/components/contact";
 import { Footer } from "@/components/footer";
 import { LenisProvider } from "@/components/lenis-provider";
+import { Thread } from "@/components/thread";
 
 export default function Page() {
   return (
     <LenisProvider>
       <Nav />
       <main className="relative">
+        <Thread />
         <Hero />
         <SelectedWork />
         <Experience />

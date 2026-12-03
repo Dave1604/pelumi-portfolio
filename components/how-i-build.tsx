@@ -17,10 +17,18 @@ export function HowIBuild() {
           {principles.map((p, i) => (
             <li
               key={p.title}
-              className={`grid gap-6 border-t border-rule py-10 md:grid-cols-12 md:gap-10 md:py-14 ${
+              data-thread-scope
+              className={`relative grid gap-6 border-t border-rule py-10 md:grid-cols-12 md:gap-10 md:py-14 ${
                 i === principles.length - 1 ? "border-b" : ""
               }`}
             >
+              <span
+                aria-hidden
+                data-thread
+                className="thread-step invisible absolute -left-[34px] top-[60px] flex size-7 items-center justify-center rounded-full font-mono text-[10px] md:visible"
+              >
+                {p.number}
+              </span>
               <div className="md:col-span-5">
                 <Rise>
                   <h3 className="text-balance font-serif text-3xl tracking-[-0.02em] md:text-4xl">

@@ -62,7 +62,6 @@ export function Nav() {
             href="#contact"
             className="hidden font-mono text-xs uppercase tracking-[0.18em] text-ink md:inline-flex"
           >
-            <span className="live-dot mr-2 inline-block size-1.5 rounded-full bg-accent" />
             Available
           </a>
 

@@ -27,13 +27,21 @@ export function SelectedWork() {
 function Case({ study, isLast }: { study: CaseStudy; isLast: boolean }) {
   return (
     <article
+      data-thread-scope
       className={`relative grid gap-8 border-t border-rule py-12 md:grid-cols-12 md:gap-10 md:py-20 ${
         isLast ? "border-b" : ""
       }`}
     >
+      {/* The thread's node for this study. Absolute, so the sticky numeral
+          column cannot move it. */}
+      <span
+        aria-hidden
+        data-thread
+        className="thread-node invisible absolute -left-[24px] top-[139px] size-2 rounded-full md:visible"
+      />
       <div className="md:col-span-4 md:sticky md:top-28 md:self-start">
         <Rise amount={0.6}>
-          <div className="font-serif text-[clamp(4.5rem,9vw,8rem)] leading-none text-accent">
+          <div className="thread-ink font-serif text-[clamp(4.5rem,9vw,8rem)] leading-none">
             {study.index}
           </div>
         </Rise>

@@ -77,7 +77,9 @@ export function Hero() {
           className="hero-fade flex flex-col gap-2 border-t border-rule pb-10 pt-5 md:flex-row md:items-baseline md:gap-8 md:pb-14"
           style={{ animationDelay: "0.95s" }}
         >
-          <span className="eyebrow shrink-0 text-ink">Working with me</span>
+          <span data-thread="start" className="eyebrow shrink-0 text-ink">
+            Working with me
+          </span>
           <p className="text-pretty text-sm leading-relaxed text-soft">
             {availability.setup}{" "}
             <span className="text-mute">{availability.hours}</span>

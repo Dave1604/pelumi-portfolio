@@ -9,3 +9,6 @@ build/
 next-env.d.ts
 .turbo
 tsconfig.tsbuildinfo
+
+# Portrait source exports kept at the root; the shipped crop lives in public/about.
+/Pelz image*.png

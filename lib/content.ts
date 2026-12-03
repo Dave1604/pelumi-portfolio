@@ -160,7 +160,7 @@ export const education = {
 export const sections = {
   work: {
     eyebrow: "Selected work",
-    title: "Five products. What the problem was, what I did, and what's live.",
+    title: "Eight products. What the problem was, what I did, and what's live.",
   },
   experience: {
     eyebrow: "Experience",
@@ -201,10 +201,9 @@ export const sections = {
 // ---------------------------------------------------------------------------
 // SELECTED WORK
 // ---------------------------------------------------------------------------
-// Four case studies covering breadth. Copy is structural so it reads honest
-// today; swap each block with real names, links, screenshots, and outcomes
-// once you send them. Outcomes are deliberately qualitative — replace with
-// real metrics if you have them, leave as-is if you don't (no fake numbers).
+// Ordered by what a client or recruiter should meet first: the two employer
+// products, then the paid client work, then the pre-launch and academic
+// builds. Outcomes stay qualitative unless the number is real.
 
 export type CaseStudy = {
   id: string;
@@ -279,8 +278,103 @@ export const work: CaseStudy[] = [
     },
   },
   {
-    id: "ronsho",
+    id: "skin-essential-plus",
     index: "03",
+    kind: "Beauty & spa",
+    name: "Skin Essential Plus: shop and booking",
+    year: "2025",
+    role: ["UX & UI design", "E-commerce", "Payments"],
+    oneLiner:
+      "E-commerce and booking for an Ibadan spa and skincare brand: a multi-step appointment flow, a product shop, discount codes, and card payments through both Paystack and Monnify.",
+    problem:
+      "A spa sells two things online, products and time, and most salon sites handle one badly and the other not at all. Skin Essential Plus needed a shop and an appointment system in one place, on a brand with four years of walk-in trust that could not look cheaper on a phone than it does in the room. And Nigerian card payments had to go through on the first try.",
+    process:
+      "Mapped the booking the way the front desk takes it: treatment first, then date and time, then your details, and only then payment. The shop was designed as a second door into the same brand, not a bolt-on store. Two payment providers from day one, so a gateway having a bad afternoon never costs a booking.",
+    solution:
+      "A Next.js site with a multi-step booking flow, a product shop with cart and discount codes, Cloudinary-served imagery, and checkout wired to both Paystack and Monnify. Designed the UX and UI end to end, from the hero slideshow to the booking confirmation.",
+    outcome:
+      "Live at skinessentialplus.com as the spa's shop and booking desk.",
+    stack: ["Next.js", "Cloudinary", "Paystack", "Monnify"],
+    links: [{ label: "Visit skinessentialplus.com", href: "https://www.skinessentialplus.com" }],
+    image: {
+      src: "/work/skin-essential-plus.jpg",
+      alt: "Skin Essential Plus homepage: a treatment slideshow over the spa's therapy room, with a book-appointment button in the nav",
+    },
+  },
+  {
+    id: "leave-your-legacy",
+    index: "04",
+    kind: "E-commerce",
+    name: "Leave Your Legacy: equipment storefront",
+    year: "2026",
+    role: ["UX & UI design", "E-commerce", "3D & motion"],
+    oneLiner:
+      "A premium storefront for strength equipment built like furniture: a 3D hero, a 360° product viewer, advanced filtering, and a cart drawer that follows you through the shop.",
+    problem:
+      "Equipment priced like furniture has to be sold like furniture. A grid of product cards on white cannot carry a $3,300 bench. The site had to let a visitor walk around the thing and read the materials, and still get them to checkout in a few taps.",
+    process:
+      "Put the product in 3D instead of behind a photo: a real-time model in the hero and a 360° viewer on the product page, so the visitor controls the angle. Around it the layout stays editorial, large type and four collections, so the motion never crowds the shop.",
+    solution:
+      "Next.js storefront with a Three.js hero and 360° product viewer, a catalogue filterable across strength, cardio, home gym and accessories, a search palette, and a persistent cart drawer. Designed and built the UX, the UI and the motion.",
+    outcome: "Live at leaveyourlegacyfit.com.",
+    stack: ["Next.js", "Three.js", "React"],
+    links: [{ label: "Visit leaveyourlegacyfit.com", href: "https://www.leaveyourlegacyfit.com" }],
+    image: {
+      src: "/work/leave-your-legacy.jpg",
+      alt: "Leave Your Legacy homepage: Performance without compromise, over a 3D-rendered adjustable bench in a sunlit room",
+    },
+  },
+  {
+    id: "stone-labs",
+    index: "05",
+    kind: "Studio",
+    name: "Stone Labs: studio site",
+    year: "2026",
+    role: ["Design", "Frontend", "Motion"],
+    oneLiner:
+      "The site for a small creative studio that sells motion. The logo melts off the hero, drips down the page, draws the work cards and service icons, and lands on the footer. The site is the demo.",
+    problem:
+      "A studio that sells motion graphics, websites, apps and 3D visuals has one problem with its own website: if the site doesn't move well, nothing it claims is believable. It also had to stay a plain, fast, readable page, because a prospective client is there to find a service and a contact, not to watch a show.",
+    process:
+      "Built the static page first: four services, a process, the work, a contact form. Then gave it one moving thing instead of twenty. The studio mark becomes liquid and travels the whole page, so every section is touched by the same object and the copy underneath never moves. A reduced-motion visitor gets one still frame of the same drawing.",
+    solution:
+      "Next.js with GSAP ScrollTrigger driving a single page-height SVG stage: the logo melts, drips, pools, becomes a watermark, strokes the project cards, traces the service icons and the four process steps, and settles into the footer. Plus a start-a-project modal, a work page per service, and WhatsApp green as the one colour on the page.",
+    outcome:
+      "Live as the studio's front door. The approach was reused for this portfolio: the line running down this page's margin is the same idea in one colour.",
+    stack: ["Next.js", "GSAP", "SVG", "Vercel"],
+    links: [{ label: "Visit the site", href: "https://stonelabs-6sx8.vercel.app" }],
+    image: {
+      src: "/work/stone-labs.jpg",
+      alt: "Stone Labs homepage: the studio wordmark behind the liquid logo mark, with three polaroids of website, motion and 3D work",
+    },
+  },
+  {
+    id: "whos-cuh",
+    index: "06",
+    kind: "Food delivery",
+    name: "Who's Cuh?: food delivery platform",
+    year: "2026",
+    role: ["Frontend", "Product UI", "Brand"],
+    oneLiner:
+      "A food-delivery platform for Ijebu-Ode & Ijagun: the brand and marketing site, the admin panel restaurants run their menus from, and the rider side. The customer app is in build.",
+    problem:
+      "A delivery service competing on personality needed a web presence that carried the brand's voice (playful, local, direct) without reading like a template with the logo swapped. Behind it sat the harder problem: restaurant owners had to be able to put food in the app themselves, and riders needed a flow of their own, or the whole thing would run on phone calls.",
+    process:
+      "Started from the voice, not the layout: if the brand talks like a friend who knows where to eat, the site should too. Then built mobile-first, because that's where the orders come from. The admin panel was designed against a stricter test than the marketing site. A restaurant owner with no training should be able to add a dish, price it, and see it live without calling anyone.",
+    solution:
+      "A fast React + TypeScript front end on Vite, shipped on Vercel: a menu-forward marketing site with a straight line from landing to ordering, an admin panel where restaurants upload and manage their food, and the rider-facing side of the platform. The customer app is in active development.",
+    outcome:
+      "The marketing site is live as the brand's front door, with five founding restaurant partners signed into early access. The admin and rider surfaces are built and waiting on the app launch.",
+    stack: ["React", "TypeScript", "Vite", "Vercel"],
+    links: [{ label: "Visit the site", href: "https://whos-cuh.vercel.app" }],
+    image: {
+      src: "/work/whos-cuh.png",
+      alt: "Who's Cuh? landing page: food that hits different, with the app previewed on a phone",
+    },
+  },
+  {
+    id: "ronsho",
+    index: "07",
     kind: "Marketplace",
     name: "Ronsho: bespoke fashion marketplace",
     year: "2026",
@@ -304,7 +398,7 @@ export const work: CaseStudy[] = [
   },
   {
     id: "study-buddy",
-    index: "04",
+    index: "08",
     kind: "Education",
     name: "Study Buddy: e-learning platform",
     year: "2026",
@@ -325,30 +419,6 @@ export const work: CaseStudy[] = [
       alt: "Study Buddy landing page: Learn without limits. Track every step. Floating quiz and progress-dashboard mockups.",
     },
     links: [{ label: "View on GitHub", href: "https://github.com/Dave1604/study-buddy-platform" }],
-  },
-  {
-    id: "whos-cuh",
-    index: "05",
-    kind: "Food delivery",
-    name: "Who's Cuh?: food delivery platform",
-    year: "2026",
-    role: ["Frontend", "Product UI", "Brand"],
-    oneLiner:
-      "A food-delivery platform for Ijebu-Ode & Ijagun: the brand and marketing site, the admin panel restaurants run their menus from, and the rider side. The customer app is in build.",
-    problem:
-      "A delivery service competing on personality needed a web presence that carried the brand's voice (playful, local, direct) without reading like a template with the logo swapped. Behind it sat the harder problem: restaurant owners had to be able to put food in the app themselves, and riders needed a flow of their own, or the whole thing would run on phone calls.",
-    process:
-      "Started from the voice, not the layout: if the brand talks like a friend who knows where to eat, the site should too. Then built mobile-first, because that's where the orders come from. The admin panel was designed against a stricter test than the marketing site. A restaurant owner with no training should be able to add a dish, price it, and see it live without calling anyone.",
-    solution:
-      "A fast React + TypeScript front end on Vite, shipped on Vercel: a menu-forward marketing site with a straight line from landing to ordering, an admin panel where restaurants upload and manage their food, and the rider-facing side of the platform. The customer app is in active development.",
-    outcome:
-      "The marketing site is live as the brand's front door, with five founding restaurant partners signed into early access. The admin and rider surfaces are built and waiting on the app launch.",
-    stack: ["React", "TypeScript", "Vite", "Vercel"],
-    links: [{ label: "Visit the site", href: "https://whos-cuh.vercel.app" }],
-    image: {
-      src: "/work/whos-cuh.png",
-      alt: "Who's Cuh? landing page: food that hits different, with the app previewed on a phone",
-    },
   },
 ];
 

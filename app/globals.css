@@ -147,16 +147,6 @@
   animation: hero-fade 1s ease both;
 }
 
-/* Subtle pulse for the live dot */
-@keyframes livepulse {
-  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent); }
-  50% { box-shadow: 0 0 0 6px transparent; }
-}
-
-.live-dot {
-  animation: livepulse 2s ease-out infinite;
-}
-
 /* Magnetic anchor underline */
 .anchor-line {
   background-image: linear-gradient(var(--accent), var(--accent));
@@ -167,4 +157,27 @@
 }
 .anchor-line:hover {
   background-size: 100% 1px;
+}
+
+/* The thread. One ember line drawn down the gutter as the page is read; each
+   node it passes fills, and the ink it owns turns from grey to accent. */
+.thread-ink {
+  color: var(--color-mute);
+  transition: color 700ms var(--ease-out-expo);
+}
+.is-reached .thread-ink {
+  color: var(--accent);
+}
+.thread-node,
+.thread-step {
+  background: var(--color-bg);
+  border: 1px solid var(--color-mute);
+  color: var(--color-mute);
+  transition: background 400ms, border-color 400ms, color 400ms;
+}
+.is-reached .thread-node,
+.is-reached .thread-step {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--color-bg);
 }

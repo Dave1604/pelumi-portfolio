@@ -45,7 +45,7 @@ export function Contact() {
 
         <div className="mt-20 grid grid-cols-1 gap-14 md:grid-cols-12 md:gap-10">
           <div className="md:col-span-8">
-            <div className="relative border border-rule p-6 md:p-8">
+            <div data-thread="end" className="relative border border-rule p-6 md:p-8">
               <label className="eyebrow" htmlFor="message">
                 Your message
               </label>
