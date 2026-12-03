@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { work, sections, type CaseStudy } from "@/lib/content";
 import { SectionHeader } from "./section-header";
 import { Reveal, Rise } from "./reveal";
@@ -24,7 +25,10 @@ export function SelectedWork() {
   );
 }
 
+// The home page is the index: image, name, one line, stack, and a way in.
+// Problem, process, solution and outcome live on /work/[slug].
 function Case({ study, isLast }: { study: CaseStudy; isLast: boolean }) {
+  const href = `/work/${study.id}`;
   return (
     <article
       data-thread-scope
@@ -39,7 +43,7 @@ function Case({ study, isLast }: { study: CaseStudy; isLast: boolean }) {
         data-thread
         className="thread-node invisible absolute -left-[24px] top-[139px] size-2 rounded-full md:visible"
       />
-      <div className="md:col-span-4 md:sticky md:top-28 md:self-start">
+      <div className="md:col-span-4">
         <Rise amount={0.6}>
           <div className="thread-ink font-serif text-[clamp(4.5rem,9vw,8rem)] leading-none">
             {study.index}
@@ -59,27 +63,29 @@ function Case({ study, isLast }: { study: CaseStudy; isLast: boolean }) {
 
       <div className="md:col-span-8">
         {study.image ? (
-          <div className="mb-12">
+          <Link href={href} className="mb-12 block" aria-label={`Read the ${study.name} case study`}>
             <ImageReveal src={study.image.src} alt={study.image.alt} />
-          </div>
+          </Link>
         ) : null}
         <Rise>
           <h3 className="text-balance font-serif text-3xl tracking-[-0.02em] sm:text-4xl md:text-5xl">
-            {study.name}
+            <Link href={href} className="transition-colors duration-500 hover:text-accent">
+              {study.name}
+            </Link>
           </h3>
         </Rise>
         <Reveal delay={0.1}>
           <p className="mt-5 max-w-[52ch] text-pretty text-lg leading-relaxed text-soft">
             {study.oneLiner}
           </p>
+          <Link
+            href={href}
+            className="group mt-6 inline-flex items-center gap-3 font-mono text-xs uppercase tracking-[0.18em] text-accent transition-[gap] duration-500 ease-[var(--ease-out-expo)] hover:gap-5"
+          >
+            Read the case study
+            <span aria-hidden>→</span>
+          </Link>
         </Reveal>
-
-        <div className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2">
-          <Block label="Problem" body={study.problem} />
-          <Block label="Process" body={study.process} />
-          <Block label="Solution" body={study.solution} />
-          <Block label="Outcome" body={study.outcome} />
-        </div>
 
         <div className="mt-10 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-rule pt-5">
           <span className="eyebrow text-mute">Stack</span>
@@ -109,18 +115,5 @@ function Case({ study, isLast }: { study: CaseStudy; isLast: boolean }) {
         </div>
       </div>
     </article>
-  );
-}
-
-function Block({ label, body }: { label: string; body: string }) {
-  return (
-    <Reveal>
-      <div className="flex flex-col gap-3">
-        <span className="eyebrow">{label}</span>
-        <p className="text-pretty text-[15px] leading-relaxed text-ink/85">
-          {body}
-        </p>
-      </div>
-    </Reveal>
   );
 }

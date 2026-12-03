@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "motion/react";
 import { nav as navItems } from "@/lib/content";
 import { cn, EASE_OUT } from "@/lib/utils";
@@ -8,6 +9,10 @@ import { cn, EASE_OUT } from "@/lib/utils";
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  // The items are hash links into the home page; from a case-study route they
+  // need the leading slash to get there.
+  const home = usePathname() === "/";
+  const to = (href: string) => (home ? href : `/${href}`);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -38,7 +43,7 @@ export function Nav() {
       >
         <div className="mx-auto flex h-14 w-full max-w-[1400px] items-center justify-between px-6 md:h-16 md:px-10">
           <a
-            href="#top"
+            href={home ? "#top" : "/"}
             className="font-mono text-xs tracking-[0.18em] uppercase text-ink"
           >
             <span className="text-mute">PA</span>
@@ -50,7 +55,7 @@ export function Nav() {
             {navItems.map((item) => (
               <a
                 key={item.href}
-                href={item.href}
+                href={to(item.href)}
                 className="anchor-line font-mono text-xs uppercase tracking-[0.18em] text-soft hover:text-ink"
               >
                 {item.label}
@@ -59,7 +64,7 @@ export function Nav() {
           </nav>
 
           <a
-            href="#contact"
+            href={to("#contact")}
             className="hidden font-mono text-xs uppercase tracking-[0.18em] text-ink md:inline-flex"
           >
             Available
@@ -102,7 +107,7 @@ export function Nav() {
               {navItems.map((item, i) => (
                 <motion.a
                   key={item.href}
-                  href={item.href}
+                  href={to(item.href)}
                   onClick={() => setOpen(false)}
                   initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}

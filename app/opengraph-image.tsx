@@ -1,29 +1,12 @@
 import { ImageResponse } from "next/og";
+import { OG, instrumentSerif } from "@/lib/og";
 
 // Route segment config
 export const alt = "Pelumi Adewara · Product Engineer";
-export const size = { width: 1200, height: 630 };
+export const size = OG.size;
 export const contentType = "image/png";
 
-// Brand tokens (mirrors app/globals.css @theme)
-const BG = "#0a0a0b";
-const INK = "#f3f1ec";
-const MUTE = "#7e7d77";
-const CREAM = "#e8e1d2";
-const SIGNAL = "#ff5c2c";
-const RULE = "#1c1c20";
-
-async function instrumentSerif(): Promise<ArrayBuffer | null> {
-  try {
-    const res = await fetch(
-      "https://github.com/google/fonts/raw/main/ofl/instrumentserif/InstrumentSerif-Regular.ttf",
-    );
-    if (!res.ok) return null;
-    return await res.arrayBuffer();
-  } catch {
-    return null;
-  }
-}
+const { bg: BG, ink: INK, mute: MUTE, cream: CREAM, accent: SIGNAL, rule: RULE } = OG;
 
 export default async function OpengraphImage() {
   const serif = await instrumentSerif();
