@@ -273,3 +273,27 @@ page of three accent directions (mono / ember / cobalt) at 1440 and 390.
   line and link hovers, nowhere else.
 - Fixed a live bug: hero headline rendered with no word spaces (trailing space inside
   inline-block spans collapsed).
+
+## Ember thread + Stone Labs work (2026-12-03) — merged to `main`, deployed
+
+Correction to the section above: the polish pass was merged and deployed on 2026-11-09.
+
+- **`components/thread.tsx`** — one hairline SVG drawn down the gutter as the page is read
+  (the Stone Labs v2 "stage" idea, in one colour). Anchors are any `[data-thread]` element
+  inside `<main>`; the element or its `[data-thread-scope]` ancestor gets `.is-reached` as
+  the line passes. Beads beside each case study, numbered circles beside each principle,
+  ends on the Contact message box. Hidden below `md`; static full trail under reduced
+  motion; no new dependency. Case numerals are `.thread-ink` (grey until reached).
+- **Work is now eight studies**, ordered employer products → paid client work → pre-launch
+  and academic: QwamPay · Motoka · Skin Essential Plus · Leave Your Legacy · Stone Labs ·
+  Who's Cuh? · Ronsho · Study Buddy. The three new ones come from the Stone Labs studio site
+  (stonelabs-6sx8.vercel.app, Pelumi's own); captures in `public/work/` taken headless at
+  2880×1500 like QwamPay's.
+- Nav "Available" dot removed. Body has `suppressHydrationWarning` (Grammarly injects body
+  attributes in dev).
+- Cal.com event is now titled "30-min intro call" — that backlog item is done.
+- **Known cost:** the page is ~28,500px tall at 390px, 17 screens of case studies before
+  Experience. The fix is Phase 2 (`/work/[slug]` routes with a compact index on the home
+  page). Do that next.
+- Still outstanding from §4: CV PDF corrections (now also says "Expected Nov 2026", which has
+  passed), second testimonial, real form endpoint, Lighthouse on the live URL.
