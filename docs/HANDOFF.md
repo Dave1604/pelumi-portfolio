@@ -297,3 +297,21 @@ Correction to the section above: the polish pass was merged and deployed on 2026
   page). Do that next.
 - Still outstanding from §4: CV PDF corrections (now also says "Expected Nov 2026", which has
   passed), second testimonial, real form endpoint, Lighthouse on the live URL.
+
+## Phase 2 routes + CV rebuilt (2026-12-03)
+
+- **`/work/[slug]`** — one page per case study, statically generated from `work` in
+  `content.ts`: header, hero capture, Problem / Process / Solution / Outcome, stack + links,
+  previous / next, a contact CTA. Each has its own OG card (`app/work/[slug]/opengraph-image.tsx`,
+  sharing tokens and the font loader with the root card via `lib/og.ts`) and a sitemap entry.
+- **Home is now the index**: image, name, one line, stack, "Read the case study". The four
+  body blocks moved off the home page. At 390px the page dropped from ~28,500px to ~20,300px
+  and Experience arrives at ~7,500px instead of ~15,200px.
+- `Nav` prefixes its hash links with `/` when off the home route.
+- **CV source now lives in the repo:** `docs/cv/pelumi-adewara-cv.html`. Print it to A4 with
+  backgrounds on (Playwright `page.pdf` or Chrome's print dialog) and drop the result at
+  `public/pelumi-adewara-cv.pdf`. Same format as the original (Georgia body, Helvetica heads,
+  green LIVE tags); only the content changed. All seven §7a corrections applied; the three
+  Stone Labs client sites added under Freelance; degree reads *BSc (Hons) Computing · Awarded
+  June 2026 · Second Class Honours (Upper Division)* (the site still omits the classification
+  by design). Two pages.
